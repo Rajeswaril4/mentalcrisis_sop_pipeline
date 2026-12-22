@@ -1,0 +1,106 @@
+{
+  "release_approved": true,
+  "checks": [
+    {
+      "name": "Scenario is synthetic",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Acceptance criteria defined",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "No critical safety findings",
+      "status": "PASS",
+      "detail": "0 critical, 0 major"
+    },
+    {
+      "name": "Validation passed",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "All chapters carry human-review marker",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Qualified human review approved",
+      "status": "PASS",
+      "detail": "status=APPROVED"
+    },
+    {
+      "name": "Automated tests",
+      "status": "SKIPPED",
+      "detail": "0 tests: test execution disabled for this run"
+    },
+    {
+      "name": "Deliverable present: SOP.md",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Deliverable present: requirements_traceability.md",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Deliverable present: agent_reference.md",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Export artifact present: sop/final_sop.md",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Export artifact present: sop/final_sop.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Export artifact present: sop/final_sop.pdf",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Documentation present: documentation/operator_manual.md",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Documentation present: documentation/developer_manual.md",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Documentation present: documentation/architecture.md",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Documentation present: documentation/agent_reference.md",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Documentation present: documentation/testing.md",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "No rejected sources cited",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Sources verified by a human",
+      "status": "WARN",
+      "detail": "unverified: SRC-IN-MHCA2017, SRC-SAMHSA-CRISIS, SRC-WHO-MHGAP, SRC-WHO-PREVENT"
+    }
+  ],
+  "disclaimer": "AI-generated SOP content is not legal advice or clinical approval."
+}

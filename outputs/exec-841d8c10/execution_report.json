@@ -1,0 +1,215 @@
+{
+  "run_id": "exec-841d8c10",
+  "status": "COMPLETED",
+  "provider": "mock",
+  "model": "mock-deterministic-v1",
+  "tasks": [
+    {
+      "task_id": "requirements",
+      "agent_id": "requirements_analyst",
+      "state": "APPROVED",
+      "attempts": 1,
+      "stage": 0,
+      "tokens": 285,
+      "duration_s": 0.0012,
+      "start_time": "2026-12-22T11:44:13.030255+00:00",
+      "completion_time": "2026-12-22T11:44:13.055845+00:00",
+      "validation_result": "PASS",
+      "depends_on": [],
+      "errors": [],
+      "validation": {
+        "acceptance_criteria_count": 14
+      }
+    },
+    {
+      "task_id": "research",
+      "agent_id": "research_evidence",
+      "state": "APPROVED",
+      "attempts": 1,
+      "stage": 0,
+      "tokens": 325,
+      "duration_s": 0.0214,
+      "start_time": "2026-12-22T11:44:13.032242+00:00",
+      "completion_time": "2026-12-22T11:44:13.138406+00:00",
+      "validation_result": "PASS",
+      "depends_on": [],
+      "errors": [],
+      "validation": {
+        "source_count": 4,
+        "flag_count": 16,
+        "verified_count": 0
+      }
+    },
+    {
+      "task_id": "architect",
+      "agent_id": "sop_architect",
+      "state": "APPROVED",
+      "attempts": 1,
+      "stage": 1,
+      "tokens": 1119,
+      "duration_s": 0.0012,
+      "start_time": "2026-12-22T11:44:13.150944+00:00",
+      "completion_time": "2026-12-22T11:44:13.158503+00:00",
+      "validation_result": "PASS",
+      "depends_on": [
+        "requirements",
+        "research"
+      ],
+      "errors": [],
+      "validation": {
+        "chapter_count": 8
+      }
+    },
+    {
+      "task_id": "generation",
+      "agent_id": "content_generation",
+      "state": "APPROVED",
+      "attempts": 1,
+      "stage": 2,
+      "tokens": 6616,
+      "duration_s": 0.017,
+      "start_time": "2026-12-22T11:44:13.161142+00:00",
+      "completion_time": "2026-12-22T11:44:13.188078+00:00",
+      "validation_result": "PASS",
+      "depends_on": [
+        "architect",
+        "research"
+      ],
+      "errors": [],
+      "validation": {
+        "chapters_generated": 8
+      }
+    },
+    {
+      "task_id": "safety",
+      "agent_id": "risk_safety",
+      "state": "APPROVED",
+      "attempts": 1,
+      "stage": 3,
+      "tokens": 165,
+      "duration_s": 0.0015,
+      "start_time": "2026-12-22T11:44:13.191590+00:00",
+      "completion_time": "2026-12-22T11:44:13.198192+00:00",
+      "validation_result": "PASS",
+      "depends_on": [
+        "generation"
+      ],
+      "errors": [],
+      "validation": {
+        "critical": 0,
+        "major": 0
+      }
+    },
+    {
+      "task_id": "validation",
+      "agent_id": "validation",
+      "state": "APPROVED",
+      "attempts": 1,
+      "stage": 4,
+      "tokens": 0,
+      "duration_s": 0.0147,
+      "start_time": "2026-12-22T11:44:13.201377+00:00",
+      "completion_time": "2026-12-22T11:44:13.224174+00:00",
+      "validation_result": "PASS",
+      "depends_on": [
+        "architect",
+        "generation",
+        "safety",
+        "research"
+      ],
+      "errors": [],
+      "validation": {
+        "chapters_checked": 8,
+        "avg_chapter_rubric_score": 100.0,
+        "all_chapters_meet_threshold": true,
+        "regen_attempts": 0,
+        "feedback_items": 0,
+        "citation_warnings": 56,
+        "validation_score": 100.0,
+        "audit_verdict": "APPROVED",
+        "qdrant_backend": "sqlite",
+        "rag_recheck_rounds": 0
+      }
+    },
+    {
+      "task_id": "qa",
+      "agent_id": "qa_testing",
+      "state": "APPROVED",
+      "attempts": 1,
+      "stage": 5,
+      "tokens": 0,
+      "duration_s": 0.0006,
+      "start_time": "2026-12-22T11:46:24.488860+00:00",
+      "completion_time": "2026-12-22T11:46:24.510846+00:00",
+      "validation_result": "SKIPPED",
+      "depends_on": [
+        "validation"
+      ],
+      "errors": [],
+      "validation": {
+        "skipped": true
+      }
+    },
+    {
+      "task_id": "documentation",
+      "agent_id": "documentation",
+      "state": "APPROVED",
+      "attempts": 1,
+      "stage": 5,
+      "tokens": 0,
+      "duration_s": 0.0888,
+      "start_time": "2026-12-22T11:46:24.489918+00:00",
+      "completion_time": "2026-12-22T11:46:24.584397+00:00",
+      "validation_result": "PASS",
+      "depends_on": [
+        "validation",
+        "generation",
+        "research"
+      ],
+      "errors": [],
+      "validation": {
+        "sop_chars": 21156
+      }
+    },
+    {
+      "task_id": "release",
+      "agent_id": "release_manager",
+      "state": "APPROVED",
+      "attempts": 1,
+      "stage": 6,
+      "tokens": 0,
+      "duration_s": 0.0011,
+      "start_time": "2026-12-22T11:46:24.587413+00:00",
+      "completion_time": "2026-12-22T11:46:24.592012+00:00",
+      "validation_result": "PASS",
+      "depends_on": [
+        "requirements",
+        "generation",
+        "safety",
+        "validation",
+        "qa",
+        "documentation"
+      ],
+      "errors": [],
+      "validation": {
+        "checks": 20
+      }
+    }
+  ],
+  "totals": {
+    "prompt_tokens": 3574,
+    "completion_tokens": 4936,
+    "cost": 0.0,
+    "duration_s": 0.12334558300790377
+  },
+  "escalations": [
+    {
+      "id": 1,
+      "run_id": "exec-841d8c10",
+      "task_id": "human_review",
+      "ts": "2026-12-22T11:44:13.317185+00:00",
+      "reason": "Awaiting qualified human review approval before QA, documentation, and release.",
+      "status": "OPEN"
+    }
+  ]
+}

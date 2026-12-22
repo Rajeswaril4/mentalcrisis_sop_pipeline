@@ -1,0 +1,15 @@
+{
+  "status": "skipped",
+  "tests_run": 0,
+  "summary": "test execution disabled for this run",
+  "report_file": "",
+  "categories": [
+    "unit",
+    "integration",
+    "end-to-end",
+    "malformed_llm_output",
+    "provider_failure",
+    "retry_behavior",
+    "deterministic_mock_mode"
+  ]
+}
